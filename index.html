@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD Karya Abadi — Furniture Homemade & Custom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS (CSS VARIABLES)
+           ========================================================================== */
+        :root {
+            --color-gold: #B88E2F;
+            --color-gold-hover: #9E7822;
+            --color-gold-soft: #FFF3E3;
+            --color-cream: #FCF8F3;
+            --color-cream-alt: #F9F1E7;
+            --color-white: #FFFFFF;
+            --color-dark: #2B2623;
+            --color-text-primary: #333333;
+            --color-text-secondary: #666666;
+            --color-text-muted: #898989;
+            --color-surface-card: #F4F5F7;
+            --color-border: #E5E0D8;
+            --color-border-strong: #9F9F9F;
+            --color-danger: #C53030;
+            --color-success: #2F855A;
+
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            --container-max: 1240px;
+            --header-height: 76px;
+
+            --radius-xs: 2px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-full: 9999px;
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
+
+            --transition-fast: 0.18s ease;
+            --transition-base: 0.28s ease;
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-gold);
+            outline-offset: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* ==========================================================================
+           3. SHARED BUTTONS & TYPOGRAPHY HELPERS
+           ========================================================================== */
+        .eyebrow {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.625rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            line-height: 1.25;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        .section-subtitle {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.5rem;
+            max-width: 640px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.7rem 1.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--radius-xs);
+            transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-gold-hover);
+            border-color: var(--color-gold-hover);
+        }
+
+        .btn-outline-gold {
+            background-color: var(--color-white);
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            color: var(--color-dark);
+            border: 1px solid var(--color-border-strong);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            border-color: var(--color-dark);
+        }
+
+        /* ==========================================================================
+           4. HEADER & NAVIGATION
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-color: var(--color-white);
+            border-bottom: 1px solid #F0ECE6;
+            height: var(--header-height);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--color-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: -0.04em;
+            color: var(--color-dark);
+            background: var(--color-white);
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            color: var(--color-dark);
+            text-transform: uppercase;
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 900px) {
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: 2.25rem;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            padding: 0.4rem 0;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark);
+            transition: background-color var(--transition-fast);
+        }
+
+        .icon-btn:hover {
+            background-color: var(--color-cream-alt);
+        }
+
+        .btn-wa-header {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            padding: 0.55rem 1.15rem;
+            border-radius: var(--radius-sm);
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background-color var(--transition-fast);
+        }
+
+        .btn-wa-header:hover {
+            background-color: var(--color-gold-hover);
+        }
+
+        .mobile-menu-btn {
+            display: inline-flex;
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: var(--header-height) 0 0 0;
+            background-color: var(--color-white);
+            z-index: 890;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-top: 1px solid var(--color-border);
+            transform: translateX(100%);
+            transition: transform var(--transition-base);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .mobile-drawer .nav-link {
+            font-size: 1.0625rem;
+            padding: 0.85rem 0.5rem;
+            border-bottom: 1px solid #F4EFE8;
+        }
+
+        /* ==========================================================================
+           5. PAGE VIEWS MANAGEMENT
+           ========================================================================== */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           6. PAGE 1: BERANDA (HOME)
+           ========================================================================== */
+        .hero-beranda {
+            position: relative;
+            min-height: 460px;
+            background-color: #EAE6DF;
+            background-image: linear-gradient(to right, rgba(244, 241, 236, 0.35), rgba(244, 241, 236, 0.2)),
+                url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 3rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .hero-beranda {
+                min-height: 560px;
+                padding: 4.5rem 0;
+            }
+        }
+
+        .hero-beranda-inner {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .hero-callout-card {
+            background-color: var(--color-gold-soft);
+            padding: 2rem 1.75rem;
+            border-radius: var(--radius-sm);
+            max-width: 520px;
+            width: 100%;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 768px) {
+            .hero-callout-card {
+                padding: 3rem 2.75rem;
+            }
+        }
+
+        .hero-callout-card h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-callout-card h1 {
+                font-size: 2.35rem;
+            }
+        }
+
+        .hero-callout-card p {
+            font-size: 0.9375rem;
+            color: var(--color-text-primary);
+            margin-bottom: 1.75rem;
+        }
+
+        .section-padded {
+            padding: 3.5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .section-padded {
+                padding: 4.75rem 0;
+            }
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-center .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .featured-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .featured-card {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .featured-card-img {
+            aspect-ratio: 4 / 4.3;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: var(--color-surface-card);
+            margin-bottom: 1rem;
+        }
+
+        .featured-card-img img {
+            width: 100%;
+            height: 100%;
+            transition: transform var(--transition-base);
+        }
+
+        .featured-card:hover .featured-card-img img {
+            transform: scale(1.04);
+        }
+
+        .featured-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .product-grid-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 540px) {
+            .product-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .product-grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .product-card {
+            position: relative;
+            background-color: var(--color-surface-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow var(--transition-fast);
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-card-media {
+            aspect-ratio: 1 / 1.05;
+            background-color: #EAE6DF;
+            overflow: hidden;
+        }
+
+        .product-card-media img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .product-card-body {
+            padding: 1rem 1rem 1.25rem;
+        }
+
+        .product-card-title {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-card-cat {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .product-card-price {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .product-card-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(43, 38, 35, 0.74);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.25rem;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .product-card:hover .product-card-overlay,
+        .product-card:focus-within .product-card-overlay,
+        .product-card.is-highlighted .product-card-overlay {
+            opacity: 1;
+        }
+
+        .btn-card-detail {
+            background-color: var(--color-white);
+            color: var(--color-gold);
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.65rem 1.75rem;
+            border-radius: var(--radius-xs);
+            min-height: 42px;
+        }
+
+        .btn-card-detail:hover {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .section-cta-center {
+            margin-top: 2.25rem;
+            text-align: center;
+        }
+
+        .material-showcase-band {
+            background-color: var(--color-cream);
+            padding: 3.5rem 0;
+        }
+
+        .material-showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .material-showcase-grid {
+                grid-template-columns: 360px 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .material-carousel-wrapper {
+            position: relative;
+        }
+
+        .material-slides {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .material-slides {
+                grid-template-columns: 1.15fr 0.85fr;
+            }
+        }
+
+        .material-slide-card {
+            position: relative;
+            height: 360px;
+            overflow: hidden;
+            background-color: #DCD5CA;
+        }
+
+        .material-slide-card img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .material-slide-caption {
+            position: absolute;
+            left: 1.25rem;
+            bottom: 1.25rem;
+            background-color: rgba(255, 255, 255, 0.92);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        .material-slide-caption span {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            display: block;
+        }
+
+        .material-slide-caption strong {
+            font-size: 1.15rem;
+            color: var(--color-dark);
+        }
+
+        .material-slide-arrow {
+            width: 38px;
+            height: 38px;
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-next-fab {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-white);
+            color: var(--color-gold);
+            box-shadow: var(--shadow-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            background-color: #D8D2C8;
+        }
+
+        .carousel-dot.active {
+            background-color: var(--color-gold);
+            box-shadow: 0 0 0 4px rgba(184, 142, 47, 0.22);
+        }
+
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-masonry {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--radius-xs);
+            aspect-ratio: 4 / 3;
+            background-color: var(--color-surface-card);
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            transition: transform var(--transition-base);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        /* ==========================================================================
+           7. PAGE 2: TENTANG KAMI (ABOUT)
+           ========================================================================== */
+        .banner-dark {
+            position: relative;
+            min-height: 260px;
+            background-color: #2B221B;
+            background-image: linear-gradient(rgba(25, 20, 16, 0.62), rgba(25, 20, 16, 0.62)),
+                url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            padding: 3rem 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .banner-dark {
+                min-height: 320px;
+            }
+        }
+
+        .banner-dark .eyebrow {
+            color: #E2C285;
+        }
+
+        .banner-dark h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            max-width: 720px;
+        }
+
+        @media (min-width: 768px) {
+            .banner-dark h1 {
+                font-size: 2.35rem;
+            }
+        }
+
+        .split-2col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .split-2col {
+                grid-template-columns: 1fr 1fr;
+                gap: 3.5rem;
+            }
+        }
+
+        .split-image {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background-color: var(--color-surface-card);
+        }
+
+        .split-image img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .story-paragraphs p {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.25rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .stat-item span {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+        }
+
+        .workflow-band {
+            background-color: var(--color-cream);
+            padding: 4rem 0;
+        }
+
+        .steps-grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+
+        @media (min-width: 600px) {
+            .steps-grid-2x2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .step-card {
+            background-color: var(--color-white);
+            padding: 1.25rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid #EFE9E0;
+        }
+
+        .step-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .step-card h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .step-card p {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        .features-strip {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .features-grid-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 600px) {
+            .features-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .feature-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            color: var(--color-gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-box h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .feature-box p {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* ==========================================================================
+           8. PAGE 3: PRODUK (CATALOG)
+           ========================================================================== */
+        .banner-produk {
+            min-height: 220px;
+            background-image: linear-gradient(rgba(30, 26, 22, 0.25), rgba(30, 26, 22, 0.25)),
+                url('https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (min-width: 768px) {
+            .banner-produk {
+                min-height: 290px;
+            }
+        }
+
+        .catalog-toolbar {
+            background-color: var(--color-cream-alt);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .toolbar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .toolbar-left,
+        .toolbar-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .filter-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-dark);
+            padding: 0.4rem 0.65rem;
+            border-radius: var(--radius-xs);
+        }
+
+        .filter-toggle-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .view-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-xs);
+            color: var(--color-text-secondary);
+        }
+
+        .view-btn.active {
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toolbar-divider {
+            width: 1px;
+            height: 24px;
+            background-color: var(--color-border-strong);
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .toolbar-divider {
+                display: inline-block;
+            }
+        }
+
+        .results-count {
+            font-size: 0.875rem;
+            color: var(--color-text-primary);
+        }
+
+        .sort-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .sort-select {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-xs);
+            color: var(--color-text-secondary);
+            min-height: 38px;
+        }
+
+        .filter-drawer-bar {
+            background-color: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            display: none;
+        }
+
+        .filter-drawer-bar.open {
+            display: block;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-pill {
+            padding: 0.45rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            color: var(--color-text-secondary);
+            min-height: 36px;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            border-color: var(--color-gold);
+        }
+
+        .catalog-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .catalog-grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .catalog-grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .catalog-grid-3.list-mode {
+            grid-template-columns: 1fr;
+        }
+
+        .catalog-grid-3.list-mode .product-card {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .catalog-grid-3.list-mode .product-card-media {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            min-width: 44px;
+            height: 44px;
+            padding: 0 0.9rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--color-cream-alt);
+            color: var(--color-dark);
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        /* ==========================================================================
+           9. PAGE 4: MATERIAL & HARGA
+           ========================================================================== */
+        .material-hero {
+            padding: 3rem 0 4rem;
+        }
+
+        .material-hero h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .material-hero h1 {
+                font-size: 2.35rem;
+            }
+        }
+
+        .material-hero p {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .material-cards-band {
+            background-color: var(--color-cream);
+            padding: 4rem 0;
+        }
+
+        .material-cards-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .material-cards-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .wood-card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .wood-card-img {
+            aspect-ratio: 16 / 10;
+            background-color: #DFD8CE;
+        }
+
+        .wood-card-img img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .wood-card-body {
+            padding: 1.25rem;
+        }
+
+        .wood-card-body h3 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .wood-card-body p {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 2rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .price-table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        .price-table thead {
+            background-color: var(--color-cream-alt);
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .price-table th {
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .price-table td:first-child {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .price-table tbody tr.extra-row {
+            display: none;
+        }
+
+        .price-table tbody tr.extra-row.visible {
+            display: table-row;
+        }
+
+        .table-footer-link {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.85rem;
+        }
+
+        .text-link-gold {
+            color: var(--color-gold);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .custom-cta-band {
+            background-color: var(--color-cream);
+            padding: 3.5rem 0;
+        }
+
+        /* ==========================================================================
+           10. PAGE 5: KONTAK & FAQ
+           ========================================================================== */
+        .banner-kontak {
+            min-height: 220px;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
+                url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .banner-kontak {
+                min-height: 280px;
+            }
+        }
+
+        .banner-kontak h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .breadcrumb button {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 860px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1.35fr;
+                gap: 4rem;
+            }
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-info-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--color-dark);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .contact-info-item h3 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-info-item p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            background-color: var(--color-white);
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-error {
+            font-size: 0.8rem;
+            color: var(--color-danger);
+            margin-top: 0.35rem;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        .form-feedback {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background-color: #F0FFF4;
+            border: 1px solid #9AE6B4;
+            color: var(--color-success);
+        }
+
+        .faq-band {
+            background-color: var(--color-cream);
+            padding: 4rem 0;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        .faq-item {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xs);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-dark);
+            min-height: 54px;
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--color-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            border-top: 1px solid #F3EFEA;
+            padding-top: 0.9rem;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* ==========================================================================
+           11. SHARED FOOTER
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--color-white);
+            border-top: 1px solid var(--color-border);
+            padding: 3.5rem 0 1.75rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        @media (min-width: 640px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .footer-grid {
+                grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
+            }
+        }
+
+        .footer-desc {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.9rem;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-links button,
+        .footer-links a {
+            text-align: left;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links button:hover,
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: background-color var(--transition-fast);
+        }
+
+        .social-btn:hover {
+            background-color: var(--color-gold);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* ==========================================================================
+           12. MODALS (SEARCH & PRODUCT DETAIL)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(24, 20, 17, 0.65);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-md);
+            max-width: 640px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.75rem;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-surface-card);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .detail-modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .detail-modal-grid {
+                grid-template-columns: 1fr 1.1fr;
+            }
+        }
+
+        .search-results-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            text-align: left;
+            width: 100%;
+        }
+
+        .search-result-item:hover {
+            border-color: var(--color-gold);
+            background-color: var(--color-cream);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         HEADER
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#beranda" class="brand-logo" data-nav="beranda">
+                <span class="brand-mark" aria-hidden="true">KA</span>
+                <span class="brand-name">UD KARYA ABADI</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigasi Utama">
+                <a href="#beranda" class="nav-link active" data-nav="beranda">Beranda</a>
+                <a href="#tentang-kami" class="nav-link" data-nav="tentang-kami">Tentang Kami</a>
+                <a href="#produk" class="nav-link" data-nav="produk">Produk</a>
+                <a href="#material" class="nav-link" data-nav="material">Material</a>
+                <a href="#kontak" class="nav-link" data-nav="kontak">Kontak</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Cari produk atau informasi">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <a href="https://wa.me/6281234567690?text=Halo%20UD%20Karya%20Abadi,%20saya%20ingin%20konsultasi%20furniture." target="_blank" rel="noopener" class="btn-wa-header">
+                    WhatsApp
+                </a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="#beranda" class="nav-link active" data-nav="beranda">Beranda</a>
+        <a href="#tentang-kami" class="nav-link" data-nav="tentang-kami">Tentang Kami</a>
+        <a href="#produk" class="nav-link" data-nav="produk">Produk</a>
+        <a href="#material" class="nav-link" data-nav="material">Material</a>
+        <a href="#kontak" class="nav-link" data-nav="kontak">Kontak</a>
+    </div>
+
+    <main>
+        <!-- ==================================================================
+             SCREEN 1: BERANDA
+             ================================================================== -->
+        <section id="view-beranda" class="page-view active" aria-label="Beranda">
+            <div class="hero-beranda">
+                <div class="container hero-beranda-inner">
+                    <div class="hero-callout-card">
+                        <span class="eyebrow">FURNITURE LOKAL • CUSTOM ORDER</span>
+                        <h1>Furniture Homemade, dibuat Sesuai Ruang Anda</h1>
+                        <p>Karya custom dari pengrajin lokal untuk rumah, kantor, dan ruang usaha. Sesuaikan ukuran, material, serta detail yang Anda butuhkan.</p>
+                        <button type="button" class="btn btn-primary" data-nav="produk">LIHAT PRODUK</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produk Unggulan -->
+            <section class="section-padded">
+                <div class="container">
+                    <div class="text-center">
+                        <h2 class="section-title">Produk Unggulan</h2>
+                        <p class="section-subtitle">Contoh produk yang paling sering dipesan. Tersedia dalam jenis kayu dan finishing dapat disesuaikan.</p>
+                    </div>
+
+                    <div class="featured-grid">
+                        <article class="featured-card" data-product-id="1">
+                            <div class="featured-card-img">
+                                <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80" alt="Meja Kayu">
+                            </div>
+                            <h3>Meja Kayu</h3>
+                        </article>
+                        <article class="featured-card" data-product-id="3">
+                            <div class="featured-card-img">
+                                <img src="https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?auto=format&fit=crop&w=800&q=80" alt="Pintu">
+                            </div>
+                            <h3>Pintu</h3>
+                        </article>
+                        <article class="featured-card" data-product-id="4">
+                            <div class="featured-card-img">
+                                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Kusen">
+                            </div>
+                            <h3>Kusen</h3>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Produk -->
+            <section class="section-padded" style="padding-top: 0;">
+                <div class="container">
+                    <div class="text-center">
+                        <h2 class="section-title">our produk</h2>
+                    </div>
+
+                    <div class="product-grid-4" id="berandaProductGrid"></div>
+
+                    <div class="section-cta-center">
+                        <button type="button" class="btn btn-outline-gold" data-nav="produk">Lihat Selengkapnya</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Material Yang Digunakan -->
+            <section class="material-showcase-band">
+                <div class="container material-showcase-grid">
+                    <div>
+                        <h2 class="section-title">Material yang digunakan</h2>
+                        <p class="section-subtitle" style="margin-bottom: 1.5rem;">Kami memilih material kayu berkualitas untuk furnitur yang kokoh, tahan lama, dan bernilai estetika.</p>
+                        <button type="button" class="btn btn-primary" data-nav="material">Lihat Selengkapnya</button>
+                    </div>
+
+                    <div class="material-carousel-wrapper">
+                        <div class="material-slides" id="materialSlidesContainer"></div>
+                        <button type="button" class="carousel-next-fab" id="nextMaterialSlide" aria-label="Material berikutnya">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-dots" id="materialCarouselDots" role="tablist" aria-label="Pilih slide material"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeri / Portofolio -->
+            <section class="section-padded">
+                <div class="container">
+                    <div class="text-center">
+                        <span class="eyebrow">HASIL PENGERJAAN</span>
+                        <h2 class="section-title">Galeri/Portofolio</h2>
+                    </div>
+
+                    <div class="gallery-masonry">
+                        <div class="gallery-item tall">
+                            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80" alt="Rak Kayu Custom">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=700&q=80" alt="Meja Kerja Kayu">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80" alt="Set Meja Makan">
+                        </div>
+                        <div class="gallery-item tall">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Dipan & Interior Kamar">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80" alt="Kursi Stool Kayu">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt="Rak Dinding Dapur">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ==================================================================
+             SCREEN 2: TENTANG KAMI
+             ================================================================== -->
+        <section id="view-tentang-kami" class="page-view" aria-label="Tentang Kami">
+            <div class="banner-dark">
+                <div>
+                    <span class="eyebrow">TENTANG KAMI</span>
+                    <h1>Dibuat Pelan-Pelan, Dipakai Bertahun-Tahun</h1>
+                </div>
+            </div>
+
+            <section class="section-padded">
+                <div class="container split-2col">
+                    <div class="story-paragraphs">
+                        <h2 class="section-title" style="margin-bottom: 1rem;">Profil Usaha</h2>
+                        <p>UD Karya Abadi adalah usaha furniture yang tumbuh dari bengkel kecil keluarga. Kami memproduksi kursi, pintu, meja, dan kebutuhan furniture lainnya dari bahan kayu dan multiplek, dan setiap produk dapat disesuaikan dengan kebutuhan Anda.</p>
+                        <p>Kami percaya furniture yang baik bermula dari percakapan: memahami kebutuhan, mengukur ruang, lalu memilih material yang tepat. Setiap pesanan dikerjakan dalam jumlah terbatas agar proses produksi tetap terjaga.</p>
+                        <button type="button" class="btn btn-primary" style="margin-top: 0.75rem;" data-nav="produk">Selengkapnya</button>
+                    </div>
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80" alt="Ruang Makan Furniture Kayu UD Karya Abadi">
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-padded" style="padding-top: 0;">
+                <div class="container split-2col">
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80" alt="Pengrajin Kayu UD Karya Abadi">
+                    </div>
+                    <div class="story-paragraphs">
+                        <p>Karya Abadi adalah usaha mebel rumahan yang tumbuh dari bengkel kecil keluarga. Kami percaya furniture yang baik bermula dari percakapan: memahami kebutuhan, mengukur ruang, lalu memilih material yang tepat.</p>
+                        <p>Setiap pesanan dikerjakan dalam jumlah terbatas agar proses produksi tetap terjaga dan hasilnya nyaman digunakan sehari-hari.</p>
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <strong>20+ Tahun</strong>
+                                <span>Pengalaman produksi</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>120+</strong>
+                                <span>Pesanan selesai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="workflow-band">
+                <div class="container split-2col">
+                    <div>
+                        <span class="eyebrow">BAGAIMANA KAMI BEKERJA</span>
+                        <h2 class="section-title">Dari Ide Menjadi Furniture</h2>
+                        <p class="section-subtitle">Kami memastikan setiap furniture dikerjakan melalui proses yang teratur, mulai dari memahami kebutuhan hingga tahap akhir pengerjaan.</p>
+
+                        <div class="steps-grid-2x2">
+                            <div class="step-card">
+                                <span class="step-num">01</span>
+                                <h3>Konsultasi</h3>
+                                <p>Membahas kebutuhan, ukuran, desain, material, dan konsep furnitur.</p>
+                            </div>
+                            <div class="step-card">
+                                <span class="step-num">02</span>
+                                <h3>Penentuan Desain</h3>
+                                <p>Menyesuaikan desain dan ukuran dengan kebutuhan serta kondisi ruang.</p>
+                            </div>
+                            <div class="step-card">
+                                <span class="step-num">03</span>
+                                <h3>Proses Produksi</h3>
+                                <p>Furniture mulai dikerjakan dengan memperhatikan detail dan kualitas pengerjaan.</p>
+                            </div>
+                            <div class="step-card">
+                                <span class="step-num">04</span>
+                                <h3>Finishing</h3>
+                                <p>Furniture melalui tahap finishing sebelum siap dikirimkan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="split-image" style="aspect-ratio: 4 / 4.4;">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80" alt="Proses Amplas & Finishing Kayu">
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-strip">
+                <div class="container features-grid-4">
+                    <div class="feature-box">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        <h3>Custom Sesuai Kebutuhan</h3>
+                        <p>Ukuran dan fungsi menyesuaikan ruang Anda.</p>
+                    </div>
+                    <div class="feature-box">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <h3>Dibuat Secara Homemade</h3>
+                        <p>Dikerjakan teliti oleh pengrajin lokal.</p>
+                    </div>
+                    <div class="feature-box">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3>Material Berkualitas</h3>
+                        <p>Pilihan material dijelaskan secara terbuka.</p>
+                    </div>
+                    <div class="feature-box">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <h3>Harga Terjangkau</h3>
+                        <p>Anggaran disepakati sebelum produksi.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ==================================================================
+             SCREEN 3: PRODUK
+             ================================================================== -->
+        <section id="view-produk" class="page-view" aria-label="Produk">
+            <div class="banner-produk"></div>
+
+            <div class="catalog-toolbar">
+                <div class="container toolbar-inner">
+                    <div class="toolbar-left">
+                        <button type="button" class="filter-toggle-btn" id="toggleFilterBarBtn" aria-expanded="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                            Filter
+                        </button>
+                        <button type="button" class="view-btn active" id="gridViewBtn" aria-label="Tampilan Grid">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        </button>
+                        <button type="button" class="view-btn" id="listViewBtn" aria-label="Tampilan Daftar">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        </button>
+                        <span class="toolbar-divider"></span>
+                        <span class="results-count" id="catalogResultsText">Showing 1–6 of 12 results</span>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <button type="button" class="btn btn-outline-gold" style="min-height: 38px; padding: 0.45rem 1rem;" id="quickDetailBtn">Detail Produk</button>
+                        <div class="sort-control">
+                            <label for="sortSelect">Short by</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="default">Default</option>
+                                <option value="price-asc">Harga: Terendah</option>
+                                <option value="price-desc">Harga: Tertinggi</option>
+                                <option value="name-asc">Nama: A–Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-drawer-bar" id="filterDrawerBar">
+                <div class="container filter-pills" id="categoryFilterPills">
+                    <button type="button" class="filter-pill active" data-category="Semua">Semua</button>
+                    <button type="button" class="filter-pill" data-category="Meja">Meja</button>
+                    <button type="button" class="filter-pill" data-category="Pintu">Pintu</button>
+                    <button type="button" class="filter-pill" data-category="Kusen">Kusen</button>
+                    <button type="button" class="filter-pill" data-category="Almari">Almari</button>
+                    <button type="button" class="filter-pill" data-category="Kursi">Kursi</button>
+                </div>
+            </div>
+
+            <section class="section-padded" style="padding-top: 1.5rem;">
+                <div class="container">
+                    <div class="catalog-grid-3" id="produkCatalogGrid"></div>
+                    <div class="pagination-bar" id="catalogPagination"></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ==================================================================
+             SCREEN 4: MATERIAL & HARGA
+             ================================================================== -->
+        <section id="view-material" class="page-view" aria-label="Material dan Harga">
+            <div class="material-hero">
+                <div class="container split-2col">
+                    <div>
+                        <h1>Pilihan Material dan Harga</h1>
+                        <p>UD Karya Abadi menyediakan beberapa pilihan bahan yang dapat disesuaikan dengan kebutuhan furniture. Harga dapat berbeda sesuai ukuran, model, dan kebutuhan pengerjaan.</p>
+                        <div class="btn-group">
+                            <a href="#tabel-kisaran-harga" class="btn btn-primary">Lihat Kisaran Harga</a>
+                            <a href="https://wa.me/6281234567690?text=Halo%20UD%20Karya%20Abadi,%20saya%20ingin%20konsultasi%20material%20dan%20harga." target="_blank" rel="noopener" class="btn btn-outline-dark">Konsultasi via WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=900&q=80" alt="Potongan Balok Kayu Material">
+                    </div>
+                </div>
+            </div>
+
+            <section class="material-cards-band">
+                <div class="container">
+                    <span class="eyebrow">KATALOG MATERIAL</span>
+                    <h2 class="section-title">Pilihan Bahan</h2>
+                    <p class="section-subtitle">Berikut adalah pilihan material yang digunakan UD Karya Abadi.</p>
+
+                    <div class="material-cards-3">
+                        <article class="wood-card">
+                            <div class="wood-card-img">
+                                <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=800&q=80" alt="Jati Super">
+                            </div>
+                            <div class="wood-card-body">
+                                <h3>Jati Super</h3>
+                                <p>Kayu kualitas premium dengan serat padat dan ketahanan luar biasa terhadap cuaca dan rayap. Pilihan terbaik untuk furniture jangka panjang.</p>
+                            </div>
+                        </article>
+                        <article class="wood-card">
+                            <div class="wood-card-img">
+                                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="Jati Lokal">
+                            </div>
+                            <div class="wood-card-body">
+                                <h3>Jati Lokal</h3>
+                                <p>Alternatif kayu jati dengan harga lebih terjangkau, namun tetap mempertahankan kekuatan dan motif serat kayu alami yang indah.</p>
+                            </div>
+                        </article>
+                        <article class="wood-card">
+                            <div class="wood-card-img">
+                                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Kayu Rimba">
+                            </div>
+                            <div class="wood-card-body">
+                                <h3>Kayu Rimba</h3>
+                                <p>Bahan ekonomis yang kokoh dan ringan. Sangat cocok untuk furniture indoor dengan finishing cat solid atau kebutuhan budget terbatas.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tabel-kisaran-harga" class="section-padded">
+                <div class="container">
+                    <span class="eyebrow">KISARAN HARGA</span>
+                    <h2 class="section-title">KISARAN HARGA BERDASARKAN PRODUK & MATERIAL</h2>
+                    <p class="section-subtitle">Harga dapat berbeda sesuai model, ukuran, dan kebutuhan furniture custom. Harga berikut merupakan kisaran informasi dari mitra.</p>
+
+                    <div class="table-wrapper">
+                        <table class="price-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Type</th>
+                                    <th>Size</th>
+                                    <th>Jati Super</th>
+                                    <th>Jati Lokal</th>
+                                    <th>Kayu Rimba</th>
+                                </tr>
+                            </thead>
+                            <tbody id="priceTableBody">
+                                <tr>
+                                    <td>Meja Kayu</td>
+                                    <td>120 x 60 x 75 cm</td>
+                                    <td>Rp 2.500.000</td>
+                                    <td>Rp 2.000.000</td>
+                                    <td>Rp 1.500.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Almari</td>
+                                    <td>120 x 50 x 200 cm</td>
+                                    <td>Rp 5.000.000</td>
+                                    <td>Rp 4.000.000</td>
+                                    <td>Rp 2.200.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Daun Pintu</td>
+                                    <td>80 x 210 cm</td>
+                                    <td>Rp 2.500.000</td>
+                                    <td>Rp 1.000.000</td>
+                                    <td>Rp 1.100.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Kusen</td>
+                                    <td>Per Meter</td>
+                                    <td>Rp 500.000</td>
+                                    <td>Rp 300.000</td>
+                                    <td>Rp 100.000</td>
+                                </tr>
+                                <tr class="extra-row">
+                                    <td>Kursi Tamu (Set)</td>
+                                    <td>Standard 3-1-1</td>
+                                    <td>Rp 4.500.000</td>
+                                    <td>Rp 3.200.000</td>
+                                    <td>Rp 2.100.000</td>
+                                </tr>
+                                <tr class="extra-row">
+                                    <td>Meja Makan Keluarga</td>
+                                    <td>160 x 80 x 75 cm</td>
+                                    <td>Rp 3.800.000</td>
+                                    <td>Rp 2.900.000</td>
+                                    <td>Rp 1.950.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer-link">
+                        <button type="button" class="text-link-gold" id="togglePriceRowsBtn">Lihat Selengkapnya</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="custom-cta-band">
+                <div class="container">
+                    <span class="eyebrow">PENYESUAIAN FURNITURE</span>
+                    <h2 class="section-title">PENYESUAIAN FURNITURE</h2>
+                    <p class="section-subtitle" style="margin-bottom: 1.5rem;">Ukuran dan model dapat dikonsultasikan sesuai kebutuhan pelanggan. Konsultasikan kebutuhan furniture, pilihan bahan, ukuran, dan kisaran harga dengan UD Karya Abadi.</p>
+                    <a href="https://wa.me/6281234567690?text=Halo%20UD%20Karya%20Abadi,%20saya%20ingin%20konsultasi%20custom%20ukuran%20dan%20model%20furniture." target="_blank" rel="noopener" class="btn btn-primary">Konsultasi via WhatsApp</a>
+                </div>
+            </section>
+        </section>
+
+        <!-- ==================================================================
+             SCREEN 5: KONTAK & FAQ
+             ================================================================== -->
+        <section id="view-kontak" class="page-view" aria-label="Kontak dan FAQ">
+            <div class="banner-kontak">
+                <h1>Contact</h1>
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <button type="button" data-nav="beranda">Home</button>
+                    <span aria-hidden="true">&gt;</span>
+                    <span>Contact</span>
+                </nav>
+            </div>
+
+            <section class="section-padded">
+                <div class="container">
+                    <div class="text-center">
+                        <h2 class="section-title">Hubungi Kami</h2>
+                        <p class="section-subtitle">Untuk informasi lebih lanjut tentang produk & layanan kami, silahkan kirimkan pesan kepada kami. Tim kami selalu siap membantu Anda. Jangan ragu untuk menghubungi kami!</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <svg class="contact-info-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                                <div>
+                                    <h3>Lokasi</h3>
+                                    <p>Dusun Partelon RT 01/RW 01, Desa Silo, Kec. Silo, Jember, Jawa Timur</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <svg class="contact-info-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                                <div>
+                                    <h3>WhatsApp</h3>
+                                    <p>+62 812 3456 7690</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <svg class="contact-info-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h-4V7h2v4h2z"/></svg>
+                                <div>
+                                    <h3>Jam Oprasional</h3>
+                                    <p>Senin - Sabtu<br>08.00 - 17.00</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="senderName" class="form-label">Nama Anda</label>
+                                <input type="text" id="senderName" class="form-control" placeholder="Tulis Nama Anda" required>
+                                <p class="form-error" id="nameError">Mohon isi nama Anda terlebih dahulu.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="senderMessage" class="form-label">Pesan</label>
+                                <textarea id="senderMessage" class="form-control" placeholder="Tulis Pesan Anda di sini..." required></textarea>
+                                <p class="form-error" id="messageError">Mohon tulis pesan Anda sebelum mengirim.</p>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="min-width: 190px;">Kirim Pesan</button>
+                            <div class="form-feedback" id="contactFeedback" role="status"></div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq-band">
+                <div class="container">
+                    <h2 class="section-title">FAQ</h2>
+                    <p class="section-subtitle">Pertanyaan yang sering diajukan</p>
+
+                    <div class="faq-list" id="faqAccordion">
+                        <div class="faq-item open">
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                <span>Apakah pemesanan membutuhkan DP (Down Payment)?</span>
+                                <span class="faq-icon" aria-hidden="true">-</span>
+                            </button>
+                            <div class="faq-answer">
+                                "Ya, untuk memulai proses pengerjaan, kami memerlukan Down Payment (DP) minimal 20% dari total harga yang telah disepakati bersama. Sisa pembayaran dapat dilunasi setelah furniture selesai diproduksi dan siap dikirim."
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Berapa lama proses pengerjaan?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Estimasi waktu pengerjaan berkisar antara 7 hingga 21 hari kerja tergantung tingkat kerumitan model, jenis kayu, dan jumlah pesanan yang dikerjakan.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Apakah melayani pengiriman ke luar kota/luar Jember?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Ya, kami melayani pengiriman untuk area Kabupaten Jember maupun pengiriman ke luar kota menggunakan armada pikap/truk atau ekspedisi kargo terpercaya.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Apakah ada garansi jika kayu melengkung atau rusak?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Kami memberikan garansi perbaikan apabila terjadi kendala konstruksi atau kayu melengkung dalam masa penggunaan awal sesuai kesepakatan spesifikasi material.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Bagaimana cara melakukan pemesanan?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Anda dapat menghubungi kami melalui tombol WhatsApp atau formulir kontak untuk konsultasi model, ukuran, serta estimasi biaya sebelum konfirmasi DP produksi.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         SHARED FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#beranda" class="brand-logo" data-nav="beranda">
+                        <span class="brand-mark" aria-hidden="true">KA</span>
+                        <span class="brand-name">UD KARYA ABADI</span>
+                    </a>
+                    <p class="footer-desc">Furniture homemade dan custom dari pengrajin lokal untuk kebutuhan rumah serta ruang usaha.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Produk</h4>
+                    <ul class="footer-links">
+                        <li><button type="button" data-nav="produk" data-filter-cat="Semua">Semua Produk</button></li>
+                        <li><button type="button" data-nav="produk" data-filter-cat="Pintu">Pintu</button></li>
+                        <li><button type="button" data-nav="produk" data-filter-cat="Meja">Meja</button></li>
+                        <li><button type="button" data-nav="produk" data-filter-cat="Almari">Almari</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontak</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/6281234567690" target="_blank" rel="noopener">Whatsapp: +62 812 3456 7690</a></li>
+                        <li><a href="mailto:halo@karyaabadi.id">halo@karyaabadi.id</a></li>
+                        <li>Senin–Sabtu, 08.00–17.00</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Workshop</h4>
+                    <ul class="footer-links">
+                        <li>Dusun Partelon RT 01/RW 01, Desa Silo, Kec. Silo, Jember, Jawa Timur</li>
+                    </ul>
+                    <div class="social-row">
+                        <a href="#kontak" class="social-btn" data-nav="kontak" aria-label="Facebook UD Karya Abadi">f</a>
+                        <a href="#kontak" class="social-btn" data-nav="kontak" aria-label="Instagram UD Karya Abadi">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#kontak" class="social-btn" data-nav="kontak" aria-label="TikTok UD Karya Abadi">♪</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 Karya Abadi. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         MODALS (PRODUCT DETAIL & SEARCH)
+         ====================================================================== -->
+    <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeProductModal" aria-label="Tutup detail produk">&times;</button>
+            <div class="detail-modal-grid" id="productModalContent"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalHeading">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeSearchModal" aria-label="Tutup pencarian">&times;</button>
+            <h2 id="searchModalHeading" style="font-size: 1.2rem; margin-bottom: 0.85rem;">Cari Furniture & Material</h2>
+            <input type="search" id="globalSearchInput" class="form-control" placeholder="Ketik nama produk (misal: Meja, Pintu, Almari, Jati)...">
+            <div class="search-results-list" id="searchResultsList"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ======================================================================
+           1. DATA CATALOG (PRODUCTS & MATERIALS)
+           ====================================================================== */
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: 'Meja Kayu',
+                category: 'Meja',
+                price: 2500000,
+                size: '120 x 60 x 75 cm',
+                materials: 'Jati Super / Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80',
+                description: 'Meja kayu solid dikerjakan secara homemade dengan sambungan presisi dan finishing halus untuk ruang kerja maupun ruang keluarga.'
+            },
+            {
+                id: 2,
+                name: 'Meja Kayu',
+                category: 'Meja',
+                price: 2500000,
+                size: '110 x 60 x 75 cm',
+                materials: 'Jati Lokal / Kayu Rimba',
+                highlighted: true,
+                image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80',
+                description: 'Desain meja minimalis kaki ramping yang cocok untuk sudut rumah modern maupun ruang usaha.'
+            },
+            {
+                id: 3,
+                name: 'Pintu',
+                category: 'Pintu',
+                price: 1600000,
+                size: '80 x 210 cm',
+                materials: 'Jati Super / Jati Lokal',
+                image: 'https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?auto=format&fit=crop&w=800&q=80',
+                description: 'Pintu panel kayu klasik kokoh dengan garis tegas dan ketahanan tinggi terhadap perubahan cuaca.'
+            },
+            {
+                id: 4,
+                name: 'Kusen',
+                category: 'Kusen',
+                price: 300000,
+                size: 'Per Meter',
+                materials: 'Jati Super / Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                description: 'Kusen pintu dan jendela presisi tinggi, siap pasang untuk hunian baru maupun renovasi.'
+            },
+            {
+                id: 5,
+                name: 'Almari',
+                category: 'Almari',
+                price: 4000000,
+                size: '120 x 50 x 200 cm',
+                materials: 'Jati Super / Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80',
+                description: 'Almari pakaian 2 pintu berkapasitas luas dengan sekat rak dan gantungan yang dapat disesuaikan.'
+            },
+            {
+                id: 6,
+                name: 'Muggo',
+                category: 'Meja',
+                price: 150000,
+                size: 'Diameter 9 x 11 cm',
+                materials: 'Kayu Jati Pilihan',
+                image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80',
+                description: 'Kerajinan cangkir kayu alami dengan lapisan finishing aman untuk minuman hangat maupun dingin.'
+            },
+            {
+                id: 7,
+                name: 'Kursi Tamu',
+                category: 'Kursi',
+                price: 1600000,
+                size: '65 x 60 x 80 cm',
+                materials: 'Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80',
+                description: 'Kursi santai kayu ergonomis untuk ruang tamu atau teras rumah dengan sandaran nyaman.'
+            },
+            {
+                id: 8,
+                name: 'Daun Pintu',
+                category: 'Pintu',
+                price: 1100000,
+                size: '80 x 210 cm',
+                materials: 'Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?auto=format&fit=crop&w=800&q=80',
+                description: 'Daun pintu kayu minimalis natural dengan serat kayu jelas dan konstruksi rapat.'
+            },
+            {
+                id: 9,
+                name: 'Meja Makan Keluarga',
+                category: 'Meja',
+                price: 3800000,
+                size: '160 x 80 x 75 cm',
+                materials: 'Jati Super / Jati Lokal',
+                image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80',
+                description: 'Meja makan kayu solid kapasitas 4–6 orang dengan permukaan tahan gores.'
+            },
+            {
+                id: 10,
+                name: 'Almari Buku & Pajangan',
+                category: 'Almari',
+                price: 2800000,
+                size: '90 x 40 x 180 cm',
+                materials: 'Jati Lokal / Kayu Rimba',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80',
+                description: 'Rak buku terbuka dengan rangka kayu kokoh untuk ruang belajar maupun kantor.'
+            },
+            {
+                id: 11,
+                name: 'Kursi Makan Kayu',
+                category: 'Kursi',
+                price: 650000,
+                size: '45 x 48 x 85 cm',
+                materials: 'Jati Super / Jati Lokal',
+                image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80',
+                description: 'Kursi makan ringan dan kokoh dengan dudukan yang nyaman.'
+            },
+            {
+                id: 12,
+                name: 'Kusen Lengkung Custom',
+                category: 'Kusen',
+                price: 500000,
+                size: 'Custom per Meter',
+                materials: 'Jati Super',
+                image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                description: 'Kusen custom lengkung atau profil khusus sesuai gambar kerja rumah Anda.'
+            }
+        ];
+
+        const MATERIAL_SLIDES = [
+            {
+                number: '01',
+                title: 'Jati Super',
+                subtitle: 'Kayu Pilihan',
+                image: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                number: '02',
+                title: 'Jati Lokal',
+                subtitle: 'Serat Alami',
+                image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                number: '03',
+                title: 'Kayu Rimba',
+                subtitle: 'Kokoh & Ekonomis',
+                image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        /* ======================================================================
+           2. STATE & HELPERS
+           ====================================================================== */
+        const state = {
+            currentPage: 'beranda',
+            materialSlideIndex: 0,
+            catalogCategory: 'Semua',
+            catalogSort: 'default',
+            catalogView: 'grid',
+            catalogPage: 1,
+            itemsPerPage: 6
+        };
+
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        function createProductCardHTML(product, allowDefaultHighlight = false) {
+            const highlightClass = allowDefaultHighlight && product.highlighted ? 'is-highlighted' : '';
+            return `
+                <article class="product-card ${highlightClass}" data-product-id="${product.id}">
+                    <div class="product-card-media">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <div class="product-card-body">
+                        <h3 class="product-card-title">${product.name}</h3>
+                        <p class="product-card-cat">${product.category} • ${product.size}</p>
+                        <p class="product-card-price">${formatRupiah(product.price)}</p>
+                    </div>
+                    <div class="product-card-overlay">
+                        <button type="button" class="btn-card-detail" data-open-product="${product.id}">Detail Produk</button>
+                    </div>
+                </article>
+            `;
+        }
+
+        /* ======================================================================
+           3. NAVIGATION & ROUTING
+           ====================================================================== */
+        function switchPage(pageId, filterCategory = null) {
+            const targetSection = document.getElementById(`view-${pageId}`);
+            if (!targetSection) return;
+
+            state.currentPage = pageId;
+
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            targetSection.classList.add('active');
+
+            document.querySelectorAll('[data-nav]').forEach(link => {
+                if (link.classList.contains('nav-link')) {
+                    link.classList.toggle('active', link.getAttribute('data-nav') === pageId);
+                }
+            });
+
+            const drawer = document.getElementById('mobileDrawer');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            drawer.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
+            menuBtn.setAttribute('aria-expanded', 'false');
+
+            if (filterCategory) {
+                state.catalogCategory = filterCategory;
+                state.catalogPage = 1;
+                updateFilterPillsUI();
+                renderCatalog();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', (e) => {
+            const navTrigger = e.target.closest('[data-nav]');
+            if (navTrigger) {
+                const targetPage = navTrigger.getAttribute('data-nav');
+                const filterCat = navTrigger.getAttribute('data-filter-cat') || null;
+                if (targetPage) {
+                    e.preventDefault();
+                    switchPage(targetPage, filterCat);
+                }
+            }
+
+            const detailTrigger = e.target.closest('[data-open-product]');
+            if (detailTrigger) {
+                const id = Number(detailTrigger.getAttribute('data-open-product'));
+                openProductModal(id);
+            }
+
+            const featuredTrigger = e.target.closest('.featured-card[data-product-id]');
+            if (featuredTrigger) {
+                const id = Number(featuredTrigger.getAttribute('data-product-id'));
+                openProductModal(id);
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileDrawer.classList.toggle('open');
+            mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        /* ======================================================================
+           4. BERANDA RENDERING & MATERIAL CAROUSEL
+           ====================================================================== */
+        function renderBerandaProducts() {
+            const grid = document.getElementById('berandaProductGrid');
+            const firstEight = PRODUCTS.slice(0, 8);
+            grid.innerHTML = firstEight.map(p => createProductCardHTML(p, true)).join('');
+        }
+
+        function renderMaterialCarousel() {
+            const slidesContainer = document.getElementById('materialSlidesContainer');
+            const dotsContainer = document.getElementById('materialCarouselDots');
+
+            const current = MATERIAL_SLIDES[state.materialSlideIndex];
+            const next = MATERIAL_SLIDES[(state.materialSlideIndex + 1) % MATERIAL_SLIDES.length];
+
+            slidesContainer.innerHTML = `
+                <div class="material-slide-card">
+                    <img src="${current.image}" alt="${current.title}">
+                    <div class="material-slide-caption">
+                        <div>
+                            <span>${current.number} — ${current.subtitle}</span>
+                            <strong>${current.title}</strong>
+                        </div>
+                        <button type="button" class="material-slide-arrow" data-nav="material" aria-label="Lihat detail ${current.title}">
+                            &rarr;
+                        </button>
+                    </div>
+                </div>
+                <div class="material-slide-card">
+                    <img src="${next.image}" alt="${next.title}">
+                </div>
+            `;
+
+            dotsContainer.innerHTML = MATERIAL_SLIDES.map((slide, idx) => `
+                <button type="button"
+                    class="carousel-dot ${idx === state.materialSlideIndex ? 'active' : ''}"
+                    aria-label="Slide ${idx + 1}: ${slide.title}"
+                    data-slide-idx="${idx}">
+                </button>
+            `).join('');
+
+            dotsContainer.querySelectorAll('.carousel-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    state.materialSlideIndex = Number(dot.getAttribute('data-slide-idx'));
+                    renderMaterialCarousel();
+                });
+            });
+        }
+
+        document.getElementById('nextMaterialSlide').addEventListener('click', () => {
+            state.materialSlideIndex = (state.materialSlideIndex + 1) % MATERIAL_SLIDES.length;
+            renderMaterialCarousel();
+        });
+
+        /* ======================================================================
+           5. PRODUK CATALOG (FILTER, SORT, VIEW TOGGLE, PAGINATION)
+           ====================================================================== */
+        function getFilteredAndSortedProducts() {
+            let list = [...PRODUCTS];
+
+            if (state.catalogCategory !== 'Semua') {
+                list = list.filter(p => p.category === state.catalogCategory);
+            }
+
+            switch (state.catalogSort) {
+                case 'price-asc':
+                    list.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    list.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    list.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default:
+                    break;
+            }
+
+            return list;
+        }
+
+        function updateFilterPillsUI() {
+            document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-category') === state.catalogCategory);
+            });
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('produkCatalogGrid');
+            const pagination = document.getElementById('catalogPagination');
+            const resultsText = document.getElementById('catalogResultsText');
+
+            const filtered = getFilteredAndSortedProducts();
+            const totalItems = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / state.itemsPerPage));
+
+            if (state.catalogPage > totalPages) state.catalogPage = 1;
+
+            const startIdx = (state.catalogPage - 1) * state.itemsPerPage;
+            const endIdx = Math.min(startIdx + state.itemsPerPage, totalItems);
+            const pageItems = filtered.slice(startIdx, endIdx);
+
+            grid.classList.toggle('list-mode', state.catalogView === 'list');
+            grid.innerHTML = pageItems.length
+                ? pageItems.map(p => createProductCardHTML(p, false)).join('')
+                : '<p style="grid-column: 1 / -1; text-align: center; padding: 2rem;">Tidak ada produk untuk kategori ini.</p>';
+
+            resultsText.textContent = totalItems === 0
+                ? 'Showing 0 results'
+                : `Showing ${startIdx + 1}–${endIdx} of ${totalItems} results`;
+
+            let pagHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                pagHTML += `<button type="button" class="page-btn ${i === state.catalogPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            if (totalPages > 1 && state.catalogPage < totalPages) {
+                pagHTML += `<button type="button" class="page-btn" data-page="${state.catalogPage + 1}">Next</button>`;
+            }
+            pagination.innerHTML = pagHTML;
+
+            pagination.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.catalogPage = Number(btn.getAttribute('data-page'));
+                    renderCatalog();
+                    document.getElementById('view-produk').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        document.getElementById('toggleFilterBarBtn').addEventListener('click', function () {
+            const bar = document.getElementById('filterDrawerBar');
+            const isOpen = bar.classList.toggle('open');
+            this.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                state.catalogCategory = pill.getAttribute('data-category');
+                state.catalogPage = 1;
+                updateFilterPillsUI();
+                renderCatalog();
+            });
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            state.catalogSort = e.target.value;
+            state.catalogPage = 1;
+            renderCatalog();
+        });
+
+        document.getElementById('gridViewBtn').addEventListener('click', function () {
+            state.catalogView = 'grid';
+            this.classList.add('active');
+            document.getElementById('listViewBtn').classList.remove('active');
+            renderCatalog();
+        });
+
+        document.getElementById('listViewBtn').addEventListener('click', function () {
+            state.catalogView = 'list';
+            this.classList.add('active');
+            document.getElementById('gridViewBtn').classList.remove('active');
+            renderCatalog();
+        });
+
+        document.getElementById('quickDetailBtn').addEventListener('click', () => {
+            const firstVisible = getFilteredAndSortedProducts()[0] || PRODUCTS[0];
+            openProductModal(firstVisible.id);
+        });
+
+        /* ======================================================================
+           6. MATERIAL TABLE EXPANSION
+           ====================================================================== */
+        document.getElementById('togglePriceRowsBtn').addEventListener('click', function () {
+            const extraRows = document.querySelectorAll('#priceTableBody .extra-row');
+            const isExpanded = extraRows[0].classList.contains('visible');
+            extraRows.forEach(row => row.classList.toggle('visible', !isExpanded));
+            this.textContent = isExpanded ? 'Lihat Selengkapnya' : 'Sembunyikan';
+        });
+
+        /* ======================================================================
+           7. CONTACT FORM VALIDATION & SIMULATED SUBMISSION
+           ====================================================================== */
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('senderName');
+            const msgInput = document.getElementById('senderMessage');
+            const nameErr = document.getElementById('nameError');
+            const msgErr = document.getElementById('messageError');
+            const feedback = document.getElementById('contactFeedback');
+
+            let valid = true;
+
+            if (!nameInput.value.trim()) {
+                nameErr.classList.add('visible');
+                valid = false;
+            } else {
+                nameErr.classList.remove('visible');
+            }
+
+            if (!msgInput.value.trim()) {
+                msgErr.classList.add('visible');
+                valid = false;
+            } else {
+                msgErr.classList.remove('visible');
+            }
+
+            if (!valid) return;
+
+            feedback.className = 'form-feedback success';
+            feedback.textContent = `Terima kasih, ${nameInput.value.trim()}! Pesan Anda telah diterima (simulasi frontend). Untuk respon cepat, silakan hubungi WhatsApp +62 812 3456 7690.`;
+            this.reset();
+        });
+
+        /* ======================================================================
+           8. FAQ ACCORDION
+           ====================================================================== */
+        document.querySelectorAll('#faqAccordion .faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const isOpen = item.classList.contains('open');
+
+                document.querySelectorAll('#faqAccordion .faq-item').forEach(el => {
+                    el.classList.remove('open');
+                    el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    el.querySelector('.faq-icon').textContent = '+';
+                });
+
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                    btn.querySelector('.faq-icon').textContent = '-';
+                }
+            });
+        });
+
+        /* ======================================================================
+           9. MODALS (PRODUCT DETAIL & SEARCH)
+           ====================================================================== */
+        const productModal = document.getElementById('productModal');
+        const productModalContent = document.getElementById('productModalContent');
+
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const waText = encodeURIComponent(`Halo UD Karya Abadi, saya tertarik dengan produk ${product.name} (${product.size}).`);
+
+            productModalContent.innerHTML = `
+                <div style="border-radius: 6px; overflow: hidden; background: #F4F5F7; aspect-ratio: 1 / 1;">
+                    <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%;">
+                </div>
+                <div>
+                    <span class="eyebrow">${product.category}</span>
+                    <h2 id="modalProductTitle" style="font-size: 1.4rem; margin-bottom: 0.35rem;">${product.name}</h2>
+                    <p style="font-size: 1.15rem; font-weight: 700; color: var(--color-gold); margin-bottom: 0.85rem;">${formatRupiah(product.price)}</p>
+                    <p style="font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 1rem;">${product.description}</p>
+                    <ul style="list-style: none; font-size: 0.8125rem; color: var(--color-text-primary); display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.35rem; padding-top: 0.85rem; border-top: 1px solid var(--color-border);">
+                        <li><strong>Ukuran Standar:</strong> ${product.size} (Bisa Custom)</li>
+                        <li><strong>Pilihan Material:</strong> ${product.materials}</li>
+                        <li><strong>DP Produksi:</strong> Minimal 20%</li>
+                    </ul>
+                    <a href="https://wa.me/6281234567690?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Pesan / Konsultasi via WhatsApp</a>
+                </div>
+            `;
+            productModal.classList.add('open');
+        }
+
+        document.getElementById('closeProductModal').addEventListener('click', () => {
+            productModal.classList.remove('open');
+        });
+
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) productModal.classList.remove('open');
+        });
+
+        const searchModal = document.getElementById('searchModal');
+        const globalSearchInput = document.getElementById('globalSearchInput');
+        const searchResultsList = document.getElementById('searchResultsList');
+
+        function renderSearchResults(query = '') {
+            const q = query.trim().toLowerCase();
+            const matches = PRODUCTS.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q) ||
+                p.materials.toLowerCase().includes(q)
+            ).slice(0, 6);
+
+            searchResultsList.innerHTML = matches.length
+                ? matches.map(p => `
+                    <button type="button" class="search-result-item" data-search-pick="${p.id}">
+                        <div>
+                            <strong>${p.name}</strong>
+                            <span style="display: block; font-size: 0.8rem; color: var(--color-text-secondary);">${p.category} • ${p.materials}</span>
+                        </div>
+                        <span style="font-weight: 700; color: var(--color-gold);">${formatRupiah(p.price)}</span>
+                    </button>
+                `).join('')
+                : '<p style="font-size: 0.875rem; color: var(--color-text-secondary);">Tidak ditemukan produk yang cocok.</p>';
+
+            searchResultsList.querySelectorAll('[data-search-pick]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.getAttribute('data-search-pick'));
+                    searchModal.classList.remove('open');
+                    openProductModal(id);
+                });
+            });
+        }
+
+        document.getElementById('openSearchBtn').addEventListener('click', () => {
+            searchModal.classList.add('open');
+            globalSearchInput.value = '';
+            renderSearchResults('');
+            setTimeout(() => globalSearchInput.focus(), 50);
+        });
+
+        document.getElementById('closeSearchModal').addEventListener('click', () => {
+            searchModal.classList.remove('open');
+        });
+
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) searchModal.classList.remove('open');
+        });
+
+        globalSearchInput.addEventListener('input', (e) => {
+            renderSearchResults(e.target.value);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                productModal.classList.remove('open');
+                searchModal.classList.remove('open');
+            }
+        });
+
+        /* ======================================================================
+           10. INITIALIZE APP
+           ====================================================================== */
+        renderBerandaProducts();
+        renderMaterialCarousel();
+        renderCatalog();
+    </script>
+</body>
+</html>
